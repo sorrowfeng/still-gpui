@@ -22,6 +22,11 @@ pub(crate) fn render_sidebar(
     let page = app.page;
     let collapsed = app.sidebar_collapsed;
     let pending = app.tasks.iter().filter(|task| !task.done).count();
+    // The collapsed sidebar is only 48px wide and the kit adds horizontal
+    // padding inside its header/footer. Shrink the badge a little so it fits
+    // inside that content box instead of being clipped at the sidebar edge.
+    let logo_size = if collapsed { px(30.) } else { px(34.) };
+    let avatar_size = if collapsed { px(30.) } else { px(32.) };
 
     h_flex()
         .h_full()
@@ -32,36 +37,38 @@ pub(crate) fn render_sidebar(
                 .collapsed(collapsed)
                 .w(px(236.))
                 .header(
-                    SidebarHeader::new().child(
-                        h_flex()
-                            .gap_2()
-                            .items_center()
-                            .child(
-                                div()
-                                    .size(px(34.))
-                                    .flex_shrink_0()
-                                    .rounded(px(11.))
-                                    .bg(theme.primary)
-                                    .text_color(theme.primary_foreground)
-                                    .flex()
-                                    .items_center()
-                                    .justify_center()
-                                    .child(Icon::new(IconName::Asterisk).size(px(18.))),
-                            )
-                            .when(!collapsed, |this| {
-                                this.child(
-                                    v_flex()
-                                        .gap_0()
-                                        .child(div().font_semibold().child("Still"))
-                                        .child(
-                                            div()
-                                                .text_xs()
-                                                .text_color(theme.muted_foreground)
-                                                .child("Focus workspace"),
-                                        ),
+                    SidebarHeader::new()
+                        .when(collapsed, |this| this.p_0().justify_center())
+                        .child(
+                            h_flex()
+                                .gap_2()
+                                .items_center()
+                                .child(
+                                    div()
+                                        .size(logo_size)
+                                        .flex_shrink_0()
+                                        .rounded(px(if collapsed { 10. } else { 11. }))
+                                        .bg(theme.primary)
+                                        .text_color(theme.primary_foreground)
+                                        .flex()
+                                        .items_center()
+                                        .justify_center()
+                                        .child(Icon::new(IconName::Asterisk).size(px(18.))),
                                 )
-                            }),
-                    ),
+                                .when(!collapsed, |this| {
+                                    this.child(
+                                        v_flex()
+                                            .gap_0()
+                                            .child(div().font_semibold().child("Still"))
+                                            .child(
+                                                div()
+                                                    .text_xs()
+                                                    .text_color(theme.muted_foreground)
+                                                    .child("Focus workspace"),
+                                            ),
+                                    )
+                                }),
+                        ),
                 )
                 .child(
                     SidebarGroup::new("Workspace").child(
@@ -108,40 +115,45 @@ pub(crate) fn render_sidebar(
                     ),
                 )
                 .footer(
-                    SidebarFooter::new().child(
-                        h_flex()
-                            .gap_2()
-                            .items_center()
-                            .child(
-                                div()
-                                    .size(px(32.))
-                                    .flex_shrink_0()
-                                    .rounded_full()
-                                    .bg(theme.sidebar_accent)
-                                    .text_color(theme.sidebar_accent_foreground)
-                                    .flex()
-                                    .items_center()
-                                    .justify_center()
-                                    .child(Icon::new(IconName::User).size(px(16.))),
-                            )
-                            .when(!collapsed, |this| {
-                                this.child(
-                                    v_flex()
-                                        .gap_0()
-                                        .child(
-                                            div().text_sm().font_medium().child("Local workspace"),
-                                        )
-                                        .child(
-                                            div()
-                                                .text_xs()
-                                                .text_color(theme.muted_foreground)
-                                                .child(format!(
-                                                    "{pending} open · private on this Mac"
-                                                )),
-                                        ),
+                    SidebarFooter::new()
+                        .when(collapsed, |this| this.justify_center())
+                        .child(
+                            h_flex()
+                                .gap_2()
+                                .items_center()
+                                .child(
+                                    div()
+                                        .size(avatar_size)
+                                        .flex_shrink_0()
+                                        .rounded_full()
+                                        .bg(theme.sidebar_accent)
+                                        .text_color(theme.sidebar_accent_foreground)
+                                        .flex()
+                                        .items_center()
+                                        .justify_center()
+                                        .child(Icon::new(IconName::User).size(px(16.))),
                                 )
-                            }),
-                    ),
+                                .when(!collapsed, |this| {
+                                    this.child(
+                                        v_flex()
+                                            .gap_0()
+                                            .child(
+                                                div()
+                                                    .text_sm()
+                                                    .font_medium()
+                                                    .child("Local workspace"),
+                                            )
+                                            .child(
+                                                div()
+                                                    .text_xs()
+                                                    .text_color(theme.muted_foreground)
+                                                    .child(format!(
+                                                        "{pending} open · private on this Mac"
+                                                    )),
+                                            ),
+                                    )
+                                }),
+                        ),
                 ),
         )
         .into_any_element()
