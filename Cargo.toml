@@ -1,0 +1,22 @@
+[package]
+name = "still-gpui"
+version = "0.1.0"
+edition = "2024"
+description = "Still — a calm focus cockpit built with Rust and GPUI Kit"
+repository = "https://github.com/sorrowfeng/still-gpui"
+license = "MIT"
+publish = false
+
+[dependencies]
+gpui-kit = "=1.0.0"
+
+[features]
+default = []
+# Scriptable in-process driver for reproducible screenshots and interaction checks.
+driver = ["gpui-kit/driver"]
+
+[profile.dev]
+debug = "limited"
+
+[profile.dev.package.resvg]
+opt-level = 3

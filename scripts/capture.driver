@@ -1,0 +1,70 @@
+# 01 — Today, default dark appearance
+wait 500
+move 1200 70
+frame 2
+screenshot screenshots/01-today-dark.png
+# 02 — Switch to light from the title bar and back
+click id:toggle-theme
+wait 500
+move 1200 70
+frame 2
+screenshot screenshots/02-today-light.png
+click id:toggle-theme
+wait 500
+# 08 — Command palette with Cmd K
+key secondary-k
+wait 600
+move 1200 70
+frame 2
+screenshot screenshots/08-command-palette.png
+key escape
+wait 350
+# 09 — Live focus timer
+click label:"Begin focus"
+wait 1700
+move 1200 70
+frame 2
+screenshot screenshots/09-focus-running.png
+click label:Pause
+wait 250
+click label:"Reset timer"
+wait 300
+# 10 — Add task dialog with a typed task
+click label:"New task"
+wait 500
+type Draft the release notes
+wait 350
+screenshot screenshots/10-add-task-dialog.png
+key escape
+wait 350
+# 04 — Insights
+click label:Insights
+wait 1600
+move 1200 70
+frame 2
+screenshot screenshots/04-insights-dark.png
+# 05 — Components, top and lower cards
+click label:Components
+wait 800
+move 1200 70
+frame 2
+screenshot screenshots/05-components-dark.png
+scroll 900 600 0 -650 pixel
+wait 700
+move 1200 70
+frame 2
+screenshot screenshots/06-components-details.png
+# 07 — Settings
+click label:Settings
+wait 500
+move 1200 70
+frame 2
+screenshot screenshots/07-settings-dark.png
+# 03 — Back to Today, scroll to the weekly rhythm chart after its animation
+click label:Today
+wait 500
+scroll 900 700 0 -500 pixel
+wait 1600
+move 1200 70
+frame 2
+screenshot screenshots/03-today-rhythm.png
