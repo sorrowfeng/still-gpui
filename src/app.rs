@@ -638,6 +638,10 @@ impl StillApp {
                 h_flex()
                     .gap_2()
                     .items_center()
+                    // Match the page's horizontal padding so the right-hand
+                    // controls line up with the content instead of sitting
+                    // flush against the window edge.
+                    .pr(px(28.))
                     .child(
                         Button::new("open-palette")
                             .ghost()
